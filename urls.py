@@ -1,9 +1,11 @@
+
 from django.urls import path
-from.import views
+from . import views
 
 urlpatterns = [
-    path("", view=views.home,name="home"),
-    path("about",view=views.about,name="aboutpage"),
-    path("alternatepage",view=views.alternatepage ,name="alternatepage"),
-    path('blog/', views.blog, name='blog')
+
+    path('', views.register_employee, name='register_employee'),
+
+    path('employees/', views.employee_list, name='employee_list'),
+
 ]

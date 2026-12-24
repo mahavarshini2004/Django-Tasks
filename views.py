@@ -1,31 +1,30 @@
-from django.shortcuts import render,redirect
-from django.http import HttpResponse
 
-# Create your views here.
+from django.shortcuts import render, redirect
+from .forms import EmployeeForm
+from .models import Employee
 
-postsv = [{"Id":1,"title":"post1","content":"This is a post1"},
-{"Id":2,"title":"post1","content":"This is a post1"},
-{"Id":3,"title":"post1","content":"This is a post1"},
-{"Id":4,"title":"post1","content":"This is a post1"},
-{"Id":5 ,"title":"post1","content":"This is a post1"}
-]
-def home(request):
-    return render(request, 'home.html')
-# def about(request):
-#     return HttpResponse("This is a about page")
+def register_employee(request):
 
-def about(request):
-    return redirect("alternatepage")
-    
+    if request.method == 'POST':
 
+        form = EmployeeForm(request.POST)
 
-def alternatepage(request):
-    return HttpResponse("about page is under maintanance")
+        if form.is_valid():
+            form.save()
+            return redirect('employee_list')
 
-#def blog(request):
-    #return  render(request,'blog.html',{"page_title":"Blogs Page","posts":posts})
+    else:
+        form = EmployeeForm()
+
+    return render(request, 'employees/register.html', {
+        'form': form
+    })
 
 
+def employee_list(request):
 
-def blog(request):
-    return render(request, 'blog.html')
+    employees = Employee.objects.all()
+
+    return render(request, 'employees/employee_list.html', {
+        'employees': employees
+    })
